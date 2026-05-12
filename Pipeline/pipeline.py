@@ -2,11 +2,12 @@ from common import Environment, FileSystemLoader, _parse_actions
 from inference.inference import call_groq
 from message_builder.format_memories import _format_memories_for_prompt
 from operations import _do_update, _do_delete, _do_add
+from rich import print
 
 def process_memories(messages_chunk, userid, conversation_id, existing_memories):
 
     print(f"\n--- Running agentic memory on {len(messages_chunk)} messages ---")
-    env = Environment(loader=FileSystemLoader("."))
+    env = Environment(loader=FileSystemLoader("/home/deepanshu/Desktop/semantic_rag/template"))
     MEMORY_SYSTEM_PROMPT = env.get_template('cud.jinja').render()
    
     existing = existing_memories or []
@@ -14,11 +15,10 @@ def process_memories(messages_chunk, userid, conversation_id, existing_memories)
  
    
     chat_text = "\n".join(
-        f"{'User' if m['role'] == 'user' else 'Bot'}: {m['content']}"
-        for m in messages_chunk
+        f"{'User' if m['role'] == 'user' else 'Bot'}: {m['content']}" for m in messages_chunk
     )
- 
-    # 3. call LLM
+    
+#------------------------------------------------------------------
     user_message = (
         f"## Recent Conversation\n{chat_text}\n\n"
         f"## Existing Story Memories\n{past_memories_text}"
@@ -31,9 +31,9 @@ def process_memories(messages_chunk, userid, conversation_id, existing_memories)
     temperature=0.2,
     json_mode=True
 )
-    print(f"LLM response: {raw}")
- 
-  
+    print("raw", raw)
+#------------------------------------------------------------------
+
     actions = _parse_actions(raw)
     if not actions:
         print("No actions. Memory unchanged.")

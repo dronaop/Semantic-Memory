@@ -1,10 +1,10 @@
-from collections import Environment, FileSystemLoader
+from common import Environment, FileSystemLoader
 from inference.inference import call_groq 
 
 class Chat:
     def __init__(self, base_url, endpoint, speaker_name, speaker_context):
         self.url = base_url + endpoint
-        self.env= Environment(loader=FileSystemLoader("."))
+        self.env= Environment(loader=FileSystemLoader("/home/deepanshu/Desktop/semantic_rag/template"))
         self.speaker_name = speaker_name
         self.speaker_context = speaker_context
 

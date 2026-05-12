@@ -1,5 +1,5 @@
 from common import collection, uuid, datetime
-from inference import embedding_model as model
+from inference.inference import embedding_model as model
 
 def _do_add(content, userid, conversation_id):
     embedding = model.encode([content]).tolist()
@@ -15,4 +15,4 @@ def _do_add(content, userid, conversation_id):
             "created_at": datetime.now().isoformat(),
         }]
     )
-    print(f"  [ADD] '{content[:70]}'")
+    print(f"  [ADD] '{content}'")

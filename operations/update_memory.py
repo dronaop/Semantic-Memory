@@ -1,4 +1,5 @@
-from common import collection, datetime, embedding_model as model
+from common import collection, datetime
+from inference.inference import embedding_model as model
 
 def _do_update(memory_id, new_content, existing_memories):
     

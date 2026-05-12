@@ -1,0 +1,16 @@
+Complete the next turn of the conversation for the assistant. 
+assistant is {{speaker_name}}.
+
+{{ speaker_name }}'s personality: {{speaker_context}}
+
+{% if scenario -%}
+
+Scenario: {{ scenario }}
+
+{%- endif %}
+{%- if memories -%}
+
+Memories:
+{{ memories }}
+
+{%- endif %}

@@ -2,9 +2,10 @@ from retrival.retrieve import get_memories
 from Pipeline.pipeline import process_memories
 from common.utils import base, endpoint
 from message_builder.chat import Chat  
+from rich import print
 
 
-speaker_name = input("Your_name:")
+speaker_name = input("Character name:")
 speaker_context = input("Persona:")
 
 chat = Chat(base, endpoint, speaker_name, speaker_context)
